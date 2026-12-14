@@ -10,6 +10,10 @@ x-backend: &backend
   environment:
     EC_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
     EC_REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    EC_JWT_PRIVATE_KEY: ${EC_JWT_PRIVATE_KEY:?set EC_JWT_PRIVATE_KEY}
+    EC_LIVEKIT_URL: ${EC_LIVEKIT_URL:?set EC_LIVEKIT_URL}
+    EC_LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?set LIVEKIT_API_KEY}
+    EC_LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET}
   depends_on:
     postgres: { condition: service_healthy }
     redis: { condition: service_healthy }
@@ -40,6 +44,17 @@ services:
   worker:
     <<: *backend
     command: ["taskiq", "worker", "app.main_worker:broker"]
+
+  # PoC outbox relay; folds into the worker in Phase 2.
+  relay:
+    <<: *backend
+    command: ["python", "-m", "app.main_relay"]
+
+  migrate:
+    <<: *backend
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    profiles: ["tools"]
 
   postgres:
     image: postgres:16
