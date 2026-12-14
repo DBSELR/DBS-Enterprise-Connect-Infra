@@ -1,0 +1,15 @@
+# Local development overrides: expose stores on 127.0.0.1 only, for running the
+# backend with `uv run` on the host. Never use this file on a server.
+services:
+  postgres:
+    ports: ["127.0.0.1:5432:5432"]
+  redis:
+    ports: ["127.0.0.1:6379:6379"]
+  objectstore:
+    ports: ["127.0.0.1:8333:8333"]
+  livekit:
+    image: livekit/livekit-server:v1.8
+    command: ["--config", "/etc/livekit.yaml", "--dev"]
+    volumes: ["./livekit/livekit.dev.yaml:/etc/livekit.yaml:ro"]
+    ports: ["127.0.0.1:7880:7880", "127.0.0.1:7881:7881", "127.0.0.1:50000-50100:50000-50100/udp"]
+    networks: [app]
