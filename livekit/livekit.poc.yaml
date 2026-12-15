@@ -1,0 +1,10 @@
+# PoC LiveKit (Phase 0). Keys come from LIVEKIT_KEYS, never from this file.
+port: 7880
+bind_addresses: ["0.0.0.0"]
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 60000
+  use_external_ip: true
+logging:
+  level: info

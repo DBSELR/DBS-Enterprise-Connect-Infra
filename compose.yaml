@@ -14,6 +14,12 @@ x-backend: &backend
     EC_LIVEKIT_URL: ${EC_LIVEKIT_URL:?set EC_LIVEKIT_URL}
     EC_LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:?set LIVEKIT_API_KEY}
     EC_LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:?set LIVEKIT_API_SECRET}
+    # Call pushes (optional; empty disables that platform)
+    EC_APNS_KEY_P8: ${EC_APNS_KEY_P8:-}
+    EC_APNS_KEY_ID: ${EC_APNS_KEY_ID:-}
+    EC_APNS_TEAM_ID: ${EC_APNS_TEAM_ID:-}
+    EC_APNS_BUNDLE_ID: ${EC_APNS_BUNDLE_ID:-}
+    EC_FCM_SERVICE_ACCOUNT_JSON: ${EC_FCM_SERVICE_ACCOUNT_JSON:-}
   depends_on:
     postgres: { condition: service_healthy }
     redis: { condition: service_healthy }

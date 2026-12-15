@@ -1,0 +1,23 @@
+# Phase 0 PoC server: TLS on 443 for the API and LiveKit signalling, LiveKit on the host
+# network for media. Use with: docker compose -f compose.yaml -f compose.poc.yaml up -d
+# Certificates: ./certs/fullchain.pem and ./certs/privkey.pem (covering both names).
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      API_HOST: ${POC_API_HOST:?set POC_API_HOST}
+      LIVEKIT_HOST: ${POC_LIVEKIT_HOST:?set POC_LIVEKIT_HOST}
+    volumes: !override
+      - ./nginx/templates/poc.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./certs:/etc/nginx/certs:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+  livekit:
+    image: livekit/livekit-server:v1.14.0
+    restart: unless-stopped
+    network_mode: host
+    command: ["--config", "/etc/livekit.yaml"]
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes: ["./livekit/livekit.poc.yaml:/etc/livekit.yaml:ro"]

@@ -6,6 +6,7 @@ Docker Compose deployment for Enterprise Connect (Task 8 infra doc, SDD §8).
 |---|---|
 | `compose.yaml` | Base stack: nginx, api, realtime, worker, PostgreSQL 16, Redis 7, S3 object store |
 | `compose.dev.yaml` | Local dev: stores and LiveKit on 127.0.0.1 only |
+| `compose.poc.yaml` | Phase 0 test server: TLS on 443 for API and LiveKit, LiveKit on the host network (ports 7881/tcp, 50000-60000/udp) |
 | `compose.staging.yaml`, `compose.prod.yaml` | Added in Phase 9 (TLS, LiveKit host networking, backups, monitoring) |
 | `nginx/nginx.conf` | `/api` → api, `/ws` → realtime, security headers |
 | `livekit/livekit.dev.yaml` | LiveKit dev config (keys via env, never committed) |
